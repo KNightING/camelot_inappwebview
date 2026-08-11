@@ -2,10 +2,35 @@
 # Plan: 2608111525 - 套件改名 zikzak_* → camelot_*
 
 - Created: 2026-08-11
-- Issue: 待建立（Phase 2 核准後）
-- Branch: `feature/2608111525-rename-packages-to-camelot`（尚未建立）
-- Status: Planning
-- Completed: [Wait for Finish]
+- Issue: KNightING/camelot_inappwebview#1（已以 not planned 關閉）
+- Branch: `feature/2608111525-rename-packages-to-camelot`（已刪除，未含任何程式碼變更）
+- Status: Cancelled（不執行）
+- Completed: 2026-08-11 — 未執行而終止
+
+> [!IMPORTANT]
+> **本計畫不執行。** 基底已改為 `KNightING/flutter_inappwebview`（與 `pichillilorenzo/flutter_inappwebview`
+> 上游 master 零分歧，同為 `17527cae5`），套件名維持 `flutter_inappwebview_*`，使用端的
+> `import` 與 JS 全域名皆無需變更——改名的整個論證前提（避免使用端遷移兩次）因此消失。
+> 詳細比對見下方「終止理由」。
+>
+> 註：`Cancelled` 不在治理規範的 Status 列舉（`Planning` / `In Progress` / `Awaiting Archive`）
+> 之內。此處刻意使用它，因為「未執行而終止」與「已完成待歸檔」是不同的事實，用後者表述會失真。
+
+## 終止理由（2026-08-11 實測比對）
+
+以本 fork 在左、`flutter_inappwebview` 在右：
+
+| 項目 | camelot（zikzak fork） | flutter_inappwebview |
+| :--- | :--- | :--- |
+| 與上游分歧 | 大幅改寫 | **零分歧** |
+| AGP | 8.5.2 | 8.13.1 |
+| `compileSdk` | 硬寫 36 | `flutter.compileSdkVersion` |
+| CocoaPods | **無 podspec** | podspec 與 `Package.swift` 並存 |
+| `JAVASCRIPT_BRIDGE_NAME` | 寫死 `final`，macOS 宣告誤置於 `FindInteractionJS.swift` | 執行期可設定，三平台位置一致 |
+
+本計畫 Phase 0 查出的「三處分散、macOS 容易漏改」問題，是 zikzak fork 自己造成的迴歸，上游沒有。
+軟鍵盤避讓所需的 `InputAwareWebView` / `InAppWebView` / `InAppWebViewSettings` 錨點在上游完全相同，
+工作可直接移植，無任何損失。
 
 ## Goals
 

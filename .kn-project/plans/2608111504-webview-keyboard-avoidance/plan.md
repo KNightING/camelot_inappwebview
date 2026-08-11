@@ -2,10 +2,21 @@
 # Plan: 2608111504 - WebView 軟鍵盤避讓內建化
 
 - Created: 2026-08-11
-- Issue: 待建立（於本計畫實際啟動時；使用者已啟用本 repo 的 GitHub Issues）
-- Branch: `feature/2608111504-webview-keyboard-avoidance`（尚未建立）
-- Status: Planning
-- Completed: [Wait for Finish]
+- Issue: N/A（未建立）
+- Branch: 未建立
+- Status: Cancelled（已移轉至他 repo）
+- Completed: 2026-08-11 — 於本 repo 終止
+
+> [!IMPORTANT]
+> **本計畫已移轉至 `KNightING/flutter_inappwebview`。** 基底改為與 `pichillilorenzo` 上游零分歧的
+> mirror，不再以本 zikzak fork 為基礎。
+>
+> 下方的 `## Architecture` 一節（兩個執行者互打、Chromium `ScrollFocusedEditableIntoView` 的實測位移量）
+> **與基底無關，仍然有效**，已蒸餾移轉至新 repo 的計畫，不需重新調查。
+>
+> `## Impact Files` 的路徑與 `## Open Questions` 的 Q5（改名）**已失效**：新基底的命名空間為
+> `com.pichillilorenzo.flutter_inappwebview_android`，且不改名。新 repo 的 `InputAwareWebView`
+> 是 `public class`（非 final），掛 insets 監聽比本 fork 更直接。
 
 ## Goals
 
